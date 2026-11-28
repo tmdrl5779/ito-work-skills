@@ -20,3 +20,5 @@ description: 프로젝트를 조사하고 작업 유형과 요청을 상세 요�
 응답 끝에 프로젝트 루트의 `.agents/skills/work-start/references/next-step.md`를 따라 작업 폴더명을 포함한 **다음 단계** 명령 또는 완료 안내를 항상 표시한다.
 
 사용자에게 표시하는 채팅 호출 예시는 Codex에서 $work-형식, Cursor와 Claude Code에서는 /work-형식으로 작성한다. 도구를 확인하기 어려우면 두 호출 형식을 함께 보여준다.
+
+현재 Git 브랜치가 dev, stg, main이면 시작 명령이 중단된다. --folder를 명시한 경우에도 작업 브랜치로 전환하도록 안내한다.

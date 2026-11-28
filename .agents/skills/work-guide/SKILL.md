@@ -37,3 +37,5 @@ work-setup(선택) → work-start → work-approve로 검토 → work-approve --
 응답 끝에 **다음 단계**를 표시한다. 처음 시작하는 경우 해당하는 완성된 work-start 예시 하나를 제공한다. 기존 작업의 상태를 알고 있으면 실제 폴더명을 사용한 다음 명령을 보여준다.
 
 사용자에게 표시하는 채팅 호출 예시는 Codex에서 $work-형식, Cursor와 Claude Code에서는 /work-형식으로 작성한다. 도구를 확인하기 어려우면 두 호출 형식을 함께 보여준다.
+
+work-start 안내에 현재 Git 브랜치가 dev, stg, main이면 --folder 지정 여부와 관계없이 시작할 수 없다는 점을 포함한다.

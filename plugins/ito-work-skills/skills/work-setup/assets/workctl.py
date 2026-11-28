@@ -27,7 +27,26 @@ WORKFLOW_STAGES = (
 )
 
 
-def resolve_document(value):
+def current_branch():
+    try:
+        root = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--show-toplevel"],
+                              capture_output=True, text=True, encoding="utf-8")
+    except FileNotFoundError:
+        return None
+    if root.returncode:
+        detail = root.stderr.strip()
+        if detail and "not a git repository" not in detail:
+            raise ValueError(f"Git 저장소 확인 실패: {detail}")
+        return None
+    branch = subprocess.run(["git", "-C", str(ROOT), "symbolic-ref", "--quiet", "--short", "HEAD"],
+                            capture_output=True, text=True, encoding="utf-8")
+    name = branch.stdout.strip()
+    if branch.returncode or not name:
+        raise ValueError("현재 Git 브랜치를 확인할 수 없습니다. 작업 브랜치로 전환하세요.")
+    return name
+
+
+def resolve_document(value, branch=None):
     if value is not None:
         folder = Path(value)
         if (not folder.parts or folder.anchor or ".." in folder.parts
@@ -35,22 +54,9 @@ def resolve_document(value):
             raise ValueError("Markdown 경로 대신 작업 폴더명을 지정하세요. 예: feature/cart")
         requested = WORK_ITEMS / folder / "requirements.md"
     else:
-        hint = "작업 폴더를 --folder로 명시하세요. 예: --folder feature/cart"
-        try:
-            root = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--show-toplevel"],
-                                  capture_output=True, text=True, encoding="utf-8")
-        except FileNotFoundError as error:
-            raise ValueError(f"Git 실행기를 찾을 수 없습니다. {hint}") from error
-        if root.returncode or Path(root.stdout.strip()).resolve() != ROOT:
-            detail = root.stderr.strip()
-            if detail and "not a git repository" not in detail:
-                raise ValueError(f"Git 저장소 확인 실패: {detail}. {hint}")
-            raise ValueError(f"프로젝트의 Git 저장소를 확인할 수 없습니다. {hint}")
-        branch = subprocess.run(["git", "-C", str(ROOT), "symbolic-ref", "--quiet", "--short", "HEAD"],
-                                capture_output=True, text=True, encoding="utf-8")
-        name = branch.stdout.strip()
-        if branch.returncode or not name:
-            raise ValueError(f"현재 Git 브랜치를 확인할 수 없습니다. {hint}")
+        name = branch or current_branch()
+        if not name:
+            raise ValueError("프로젝트의 Git 브랜치를 확인할 수 없습니다. --folder로 지정하세요.")
         requested = WORK_ITEMS / name / "requirements.md"
     document = requested.resolve()
     if (not document.is_relative_to(WORK_ITEMS.resolve())
@@ -215,7 +221,10 @@ def main():
     WORK_ITEMS = ROOT / "work-items"
     if args.work_type is not None and args.action != "start":
         parser.error("--type은 start에서만 사용할 수 있습니다.")
-    document = resolve_document(args.folder)
+    branch = current_branch() if args.action == "start" else None
+    if branch and branch.lower() in {"dev", "stg", "main"}:
+        raise ValueError(f"{branch} 브랜치에서는 work-start를 실행할 수 없습니다. 작업 브랜치로 전환하세요.")
+    document = resolve_document(args.folder, branch)
     branch_path = document.parent.relative_to(WORK_ITEMS.resolve())
     tests_root = ROOT / "tests"
     test_dir = tests_root / branch_path
