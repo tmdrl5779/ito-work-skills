@@ -1,0 +1,12 @@
+{
+  "name": "ito-work",
+  "owner": {
+    "name": "ITO Work Skills"
+  },
+  "plugins": [
+    {
+      "name": "ito-work-skills",
+      "source": "./plugins/ito-work-skills"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "ito-work",
+  "plugins": [
+    {
+      "name": "ito-work-skills",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ito-work-skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
