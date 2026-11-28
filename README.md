@@ -2,15 +2,6 @@
 
 요구사항 작성, 개발자 승인, 구현, 테스트, 검수, PR 미리보기를 단계별로 진행하는 운영 개발용 스킬 모음입니다.
 
-## 플러그인 설치
-
-공용 패키지는 `plugins/ito-work-skills/`입니다. 프로젝트에 직접 복사하는 방법과 플러그인 설치 중 하나를 사용합니다.
-
-- **Codex** — 이 저장소를 신뢰된 프로젝트로 열고 앱을 재시작한 뒤 프로젝트 카탈로그에서 설치합니다. 개인 카탈로그 설치 또는 공개 제출용 ZIP은 [OpenAI 패키징 안내](https://developers.openai.com/plugins/build/plugins)를 참고하세요.
-- **Cursor** — 로컬 검증은 패키지 디렉터리를 `~/.cursor/plugins/local/ito-work-skills/`에 복사합니다. 공개 배포는 공개 Git 저장소를 [Cursor 마켓플레이스](https://cursor.com/marketplace/publish)에 제출합니다.
-- **Claude Code** — GitHub에 푸시한 뒤 `/plugin marketplace add <소유자>/ito-work-skills`와 `/plugin install ito-work-skills@ito-work`를 실행합니다. 설치 후 `/ito-work-skills:work-guide`로 시작합니다. 로컬 시험에서는 작업 프로젝트에서 `claude --plugin-dir "<패키지 폴더 절대 경로>"`를 사용합니다.
-
-실행 환경에 PowerShell과 Python이 필요합니다. 원본 스킬을 수정한 뒤 PowerShell 7에서 `./scripts/build-plugin.ps1`로 패키지를 다시 만들고 함께 커밋합니다.
 
 ## 프로젝트에 직접 복사
 
